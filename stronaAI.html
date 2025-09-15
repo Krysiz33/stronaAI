@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI SITE</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      nav {
+        background-color: red;
+        padding: 1rem;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      nav ul li {
+        margin: 0 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .box {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-top: 60px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+      }
+
+      .title {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      #home {
+        background-image: url("kaktus.png");
+      }
+      #about {
+        background-image: url("dom.png");
+      }
+      #services {
+        background-image: url("service.png");
+      }
+      #contact {
+        background-image: url("contact.png");
+      }
+
+      #posts {
+        background-color: whitesmoke;
+        color: black;
+        text-shadow: none;
+        padding: 60px 20px;
+        height: auto;
+      }
+
+      #container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .post {
+        background-color: white;
+        color: black;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: left;
+      }
+
+      .post h3 {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#posts">POSTY</a></li>
+      </ul>
+    </nav>
+
+    <section id="home" class="box">
+      <div class="title">Witaj na stronie AI</div>
+      <div class="content">Poznaj nasze możliwości</div>
+    </section>
+
+    <section id="about" class="box">
+      <div class="title">O nas</div>
+      <div class="content">Tworzymy inteligentne rozwiązania</div>
+    </section>
+
+    <section id="services" class="box">
+      <div class="title">Usługi</div>
+      <div class="content">Automatyzacja, analiza, AI</div>
+    </section>
+
+    <section id="contact" class="box">
+      <div class="title">Kontakt</div>
+      <div class="content">Skontaktuj się z nami</div>
+    </section>
+
+    <section id="posts" class="box">
+      <div class="title">Posty z API</div>
+      <div id="container" class="content"></div>
+    </section>
+
+    <script>
+      fetch("https://jsonplaceholder.typicode.com/posts")
+        .then((response) => response.json())
+        .then((json) => generujPosty(json))
+        .catch((error) => console.error("Błąd wczytywania postów:", error));
+
+      function generujPosty(json) {
+        for (let i = 0; i < 10; i++) {
+          generujPost(json[i]);
+        }
+      }
+
+      function generujPost(post) {
+        const container = document.getElementById("container");
+        const nowyPost = document.createElement("section");
+        const generujTytul = document.createElement("h3");
+        const generujArtykul = document.createElement("p");
+
+        nowyPost.classList.add("post");
+        generujTytul.textContent = post.title;
+        generujArtykul.textContent = post.body;
+
+        nowyPost.appendChild(generujTytul);
+        nowyPost.appendChild(generujArtykul);
+        container.appendChild(nowyPost);
+      }
+    </script>
+  </body>
+</html>
